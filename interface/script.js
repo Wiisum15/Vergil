@@ -16,6 +16,9 @@ textarea.addEventListener("keydown", (event) => {
     }
 });
 
+const sendIcon = document.querySelector(".input-bar button img");
+
+const sendButton = document.querySelector(".input-bar button");
 async function send(event) {
     event.preventDefault();
 
@@ -37,17 +40,53 @@ async function send(event) {
 
     chat.scrollTop = chat.scrollHeight;
 
-    const res = await fetch("/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json"},
-        body: JSON.stringify({message: message})
-    });
+    const buffer = document.createElement("div");
+    buffer.className = "message-row status-row";
 
-    const data = await res.json();
+    const imgs = document.createElement("div");
+    imgs.className = "load_icon";
 
-    addVergilMessage(data.reply);
-    
+    const load_star = document.createElement("img");
+    load_star.src = "assets/loader_star.png";
+    load_star.className = "load-star";
 
+    const load_wing = document.createElement("img");
+    load_wing.src = "assets/loading_wing.png";
+    load_wing.className = "load-wings";
+
+    imgs.append(load_wing, load_star);
+
+    const status = document.createElement("p");
+    status.className = "status";
+    status.textContent = "Inquiring";
+
+    buffer.append(imgs, status);
+    chat.append(buffer);
+
+    sendIcon.src = "assets/idle_send.svg";
+
+    chat.scrollTop = chat.scrollHeight;
+
+    textarea.disabled = true;
+    sendButton.disabled = true;
+    try {
+        const res = await fetch("/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json"},
+            body: JSON.stringify({message: message})
+        });
+        if (!res.ok) throw new Error("Server error ${res.status}");
+        const data = await res.json();
+        addVergilMessage(data.reply);
+    } catch (error) {
+        addVergilMessage("Could not receive reply. Please check your connection or try again later.");
+    } finally {
+        buffer.remove();
+        sendIcon.src = "assets/send.svg";
+        sendButton.disabled = false;
+        textarea.disabled = false;
+        textarea.focus();
+    }
 }
 
 function addVergilMessage(text) {
