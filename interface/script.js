@@ -35,7 +35,11 @@ async function send(event) {
 
     const bubble = document.createElement("div");
     bubble.className = "message user";
-    bubble.textContent = message;
+
+    const text = document.createElement("p");
+    text.textContent = message;
+    bubble.append(message);
+
     chat.append(bubble);
 
     chat.scrollTop = chat.scrollHeight;
@@ -75,9 +79,9 @@ async function send(event) {
             headers: { "Content-Type": "application/json"},
             body: JSON.stringify({message: message})
         });
-        if (!res.ok) throw new Error("Server error ${res.status}");
+        if (!res.ok) throw new Error(`Server error ${res.status}`);
         const data = await res.json();
-        addVergilMessage(data.reply);
+        addVergilMessage(data.reply, data.sources);
     } catch (error) {
         addVergilMessage("Could not receive reply. Please check your connection or try again later.");
     } finally {
@@ -89,7 +93,7 @@ async function send(event) {
     }
 }
 
-function addVergilMessage(text) {
+function addVergilMessage(text, sources=[]) {
 
     const chat = document.querySelector(".chat");
 
@@ -108,11 +112,35 @@ function addVergilMessage(text) {
 
     const message = document.createElement("div");
 
+    const citations = document.createElement("div");
+    citations.className = "sources";
+
+    if (sources.length > 0) {
+        sources.forEach((url,i) => {
+            const doc = document.createElement("a");
+
+            const host = new URL(url);
+            if (host.protocol === "http:" || host.protocol === "https:") {
+                doc.href = url;
+            }
+            doc.textContent = `${i+1} · ${host.hostname.replace("www.", "")}`;
+            doc.target = "_blank";
+            doc.rel = "noopener";
+
+            citations.append(doc);
+        });
+        bubble.append(citations);
+    }
+
     message.className = "message-row";
+
+
     message.append(avatar, bubble);
 
     chat.append(message);
 
 
     chat.scrollTop = chat.scrollHeight;
+
+
 }
