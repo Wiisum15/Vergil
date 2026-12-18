@@ -1,0 +1,197 @@
+/* ==========================================================
+   Colours
+   ========================================================== */
+
+:root {
+    --bg: #1D212D;          /* page background */
+    --surface: #2A2B3D;     /* bubbles, text boxes, buttons */
+    --card: #181822;        /* login and email boxes */
+    --text: #C9C9C9;        /* main text */
+    --text-muted: #A8A8A8;  /* button text */
+    --accent: #EC7F2E;      /* orange, not used yet */
+}
+
+
+/* ==========================================================
+   Page
+   ========================================================== */
+
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    margin: 0;
+    background: var(--bg);
+    font-family: sans-serif;
+}
+
+
+/* ==========================================================
+   Chat page
+   ========================================================== */
+
+/* Message list: fills the spare height and scrolls */
+.chat {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 16px;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+/* Shared by every message */
+.message {
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    margin:5px;
+}
+
+.message p {
+    margin:0;
+}
+
+.message-row {
+    display: flex;
+    align-items: flex-start;
+    align-self: flex-start;
+
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    margin:10px;
+    flex-shrink: 0;
+}
+
+.status {
+    margin: 0 0 0 70px;
+    color: var(--text-muted);
+    font-size:0.85em;
+    font-style: italic
+}
+
+.sources a{
+    text-decoration:none;
+    padding: 2px 8px;
+    border-radius: 5px;
+    background-color: var(--bg);
+    color: var(--text-muted);
+    font-size: 0.85em;
+}
+
+.sources a:hover{
+    color: var(--accent);
+}
+
+.user {
+    align-self: flex-end;
+}
+
+.vergil {
+    display:flex;
+    align-self: flex-start;
+    gap:8px;
+    flex-direction: column;
+}
+
+/* Input bar: text box and send button */
+.input-bar {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px;
+    box-sizing: border-box;
+    background: var(--bg);
+}
+
+.input-bar textarea {
+    flex: 1;
+    min-width: 0;
+    max-width: 600px;
+    max-height: 200px;
+    field-sizing: content;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    resize: none;
+}
+
+.input-bar button {
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+
+/* ==========================================================
+   Login page
+   ========================================================== */
+
+/* Centres the boxes on the screen */
+.login {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100dvh;
+    margin: 0;
+}
+
+/* Shared by both boxes */
+.login-box,
+.email-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 300px;
+    margin: 10px;
+    border-radius: 12px;
+    box-sizing: border-box;
+    background: var(--card);
+}
+
+.login-box {
+    padding: 32px;
+}
+
+.email-box {
+    padding: 16px;
+}
+
+/* Text fields */
+.login-bar {
+    display: flex;
+    margin: 8px;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.login-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 60px;
+    height: 20px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: var(--surface);
+    color: var(--text-muted);
+}
