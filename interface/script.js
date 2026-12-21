@@ -101,13 +101,19 @@ function addVergilMessage(text, sources=[]) {
 
     const avatar = document.createElement("img");
 
+    const reply = document.createElement("div");
+
     avatar.className = "avatar";
     avatar.src = "assets/logo_circle.svg";
     avatar.alt = "Vergil Avatar";
 
 
     bubble.className = "message vergil";
-    bubble.textContent = text;
+
+    reply.className = "reply";
+    reply.innerHTML = DOMPurify.sanitize(marked.parse(text));
+
+    bubble.append(reply);
 
 
     const message = document.createElement("div");

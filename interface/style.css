@@ -51,6 +51,7 @@ body {
     background: var(--surface);
     color: var(--text);
     margin:5px;
+    overflow-wrap: anywhere;
 }
 
 .message p {
@@ -61,7 +62,50 @@ body {
     display: flex;
     align-items: flex-start;
     align-self: flex-start;
+    max-width:100%;
 
+}
+
+.reply p, .reply ul, .reply ol {
+    margin: 0px 0px 10px;
+}
+
+.reply code {
+    font-family: monospace;
+    background-color: #2d2d35;
+    padding: 2px 5px;
+    border-radius: 5px;
+}
+
+.reply pre {
+    background-color: #212124;
+    padding: 12px;
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+.reply pre code { background: none; padding: 0;}
+
+.reply a {
+    color: #e0a422;
+}
+
+.reply table {
+    border-collapse: collapse;
+    margin-bottom:10px;
+    display: block;
+    overflow-x: auto;
+}
+
+.reply th, .reply td {
+    border: 1px solid;
+    border-color:#3A3B4D;
+    padding: 6px 10px;
+    text-align: left;
+}
+
+.reply th {
+    background-color:#2A2B3D;
 }
 
 .avatar {
@@ -119,6 +163,7 @@ body {
     align-self: flex-start;
     gap:8px;
     flex-direction: column;
+    min-width:0;
 }
 
 /* Input bar: text box and send button */
