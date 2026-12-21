@@ -5,26 +5,42 @@ from urllib.parse import quote
 
 HEADERS = {"User-Agent": "Vergil/0.1 (https://github.com/Wiisum15/Vergil)"}
 
-def get_wikipedia_articles(query: str) -> str:
+def search_articles(query: str) -> list:
     """
-    Fetches a list of Wikipedia articles for the given query.
-
-    Use when you want to find relevant Wikipedia articles based on a search term. This function returns the titles and descriptions of the top 5 articles.
-
-    Args:
-        query: The search term to look up on Wikipedia.
-    """
+        Fetches a list of Wikipedia articles for the given query.
+    
+        Use when you want to find relevant Wikipedia articles based on a search term. This function returns the titles and descriptions of the top 5 articles.
+    
+        Args:
+            query: The search term to look up on Wikipedia.
+        """
 
     with httpx.Client(headers=HEADERS, timeout=10.0) as client:
         response = client.get('https://en.wikipedia.org/w/rest.php/v1/search/page', params={"q": query, "limit": 5})
         response.raise_for_status()
         data = response.json()
 
-    title_list = [(article["title"], article.get("description") or "No description available.") for article in data.get("pages", [])]
+    title_list = [{"title":article["title"], 
+                   "key":article["key"],
+                   "description": article.get("description") or "No description available."} for article in data.get("pages", [])]
+
+    return title_list
+
+def get_wikipedia_articles(query: str) -> str:
+    """
+    Fetches a list of Wikipedia articles for the given query.
+
+    Formats into readable input for model.
+    
+    Args:
+        query: The search term to look up on Wikipedia.
+    """
+
+    title_list = search_articles(query)
 
     if not title_list:
         return f"No Wikipedia articles found for '{query}'."
-    return f"Wikipedia articles for '{query}':\n" + "\n".join([f"{k}: {v}" for k, v in title_list])
+    return f"Wikipedia articles for '{query}':\n" + "\n".join([f"{title["title"]}: {title["description"]}. (https://en.wikipedia.org/wiki/{title["key"]})" for title in title_list])
 
 def get_wikipedia_summary(title: str) -> str:
     """
